@@ -5,7 +5,7 @@
 
 class AIConfig {
     // OpenRouter API Key
-    const API_KEY = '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';
+    const API_KEY = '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';
     
     // OpenRouter API Endpoint
     const API_URL = 'https://openrouter.ai/api/v1/chat/completions';

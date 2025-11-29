@@ -1,7 +1,7 @@
 <?php
 class Database {
     private $host = "localhost";
-    private $db_name = "2eme";
+    private $db_name = "farah";
     private $username = "root";
     private $password = ""; // Change this to your database password
     public $conn;
