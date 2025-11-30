@@ -361,7 +361,7 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     font-family: inherit;
-    background: var(--gray-50);
+    background-color: var(--gray-50);
     transition: all 0.3s ease;
     color: var(--gray-900);
 }
@@ -369,7 +369,7 @@ body {
 .input-field:focus {
     outline: none;
     border-color: var(--primary);
-    background: white;
+    background-color: white;
     box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
     transform: translateY(-2px);
 }
