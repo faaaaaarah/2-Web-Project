@@ -58,7 +58,7 @@
         
         <!-- Reports Card -->
         <div class="col-md-4">
-            <div class="dashboard-card dashboard-card-info">
+            <div class="dashboard-card dashboard-card-info" onclick="window.location.href='/admin/reports'">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
                         <h3 class="mb-2">
@@ -163,15 +163,23 @@
 </div>
 
 <script>
-// You can add AJAX calls here to fetch real statistics
-// For now, displaying placeholder values
+// Fetch real statistics from the server
 document.addEventListener('DOMContentLoaded', function() {
-    // These would be replaced with actual AJAX calls to fetch statistics
-    setTimeout(() => {
-        document.getElementById('totalUsers').textContent = '0';
-        document.getElementById('totalActivities').textContent = '0';
-        document.getElementById('totalRegistrations').textContent = '0';
-        document.getElementById('totalCoaches').textContent = '0';
-    }, 300);
+    fetch('/admin/api/statistics')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('totalUsers').textContent = data.totalUsers || '0';
+            document.getElementById('totalActivities').textContent = data.totalActivities || '0';
+            document.getElementById('totalRegistrations').textContent = data.totalRegistrations || '0';
+            document.getElementById('totalCoaches').textContent = data.totalCoaches || '0';
+        })
+        .catch(error => {
+            console.error('Error fetching statistics:', error);
+            // Show zeros on error
+            document.getElementById('totalUsers').textContent = '0';
+            document.getElementById('totalActivities').textContent = '0';
+            document.getElementById('totalRegistrations').textContent = '0';
+            document.getElementById('totalCoaches').textContent = '0';
+        });
 });
 </script>

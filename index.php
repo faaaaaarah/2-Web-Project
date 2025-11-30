@@ -9,6 +9,7 @@ require_once 'app/controllers/UserController.php';
 require_once 'app/controllers/SportActivityController.php';
 require_once 'app/controllers/RegistrationController.php';
 require_once 'app/controllers/AIController.php';
+require_once 'app/controllers/DashboardController.php';
 
 // Get database connection
 $database = new Database();
@@ -68,12 +69,8 @@ switch ($request) {
         
     // Admin routes
     case '/admin/dashboard':
-        // Check if user is admin
-        if (!isset($_SESSION['user_role']) || $_SESSION['user_role'] !== 'admin') {
-            header("Location: /login");
-            exit();
-        }
-        renderWithTemplate('app/views/back/dashboard.php', 'back');
+        $controller = new DashboardController($db);
+        $controller->adminDashboard();
         break;
         
     case '/admin/users':
@@ -174,6 +171,16 @@ switch ($request) {
             header("Location: /admin/activities");
             exit();
         }
+        break;
+        
+    case '/admin/reports':
+        $controller = new DashboardController($db);
+        $controller->analysisReport();
+        break;
+        
+    case '/admin/api/statistics':
+        $controller = new DashboardController($db);
+        $controller->getStatisticsAPI();
         break;
         
     // Coach routes

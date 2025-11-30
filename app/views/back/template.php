@@ -41,6 +41,11 @@
                             <i class="fas fa-futbol me-1"></i>Activités
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo (strpos($_SERVER['REQUEST_URI'], '/admin/reports') !== false) ? 'active' : ''; ?>" href="/admin/reports">
+                            <i class="fas fa-chart-bar me-1"></i>Rapports
+                        </a>
+                    </li>
                 </ul>
                 <ul class="navbar-nav">
                     <?php if (isset($_SESSION['user_name'])): ?>
