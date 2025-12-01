@@ -25,7 +25,7 @@ class Controller {
         
         // Store content in a variable for template to use
         ob_start();
-        include "app/views/" . $view . ".php";
+        @include "app/views/" . $view . ".php";
         $content = ob_get_clean();
         
         // Include template which will output the content

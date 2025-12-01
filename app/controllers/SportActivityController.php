@@ -81,6 +81,13 @@ class SportActivityController extends Controller {
             }
             if (empty($activity->schedule)) {
                 $errors[] = "Schedule is required";
+            } else {
+                // Validate that the schedule date is not in the past
+                $scheduleDate = strtotime($activity->schedule);
+                $currentDate = strtotime(date('Y-m-d'));
+                if ($scheduleDate < $currentDate) {
+                    $errors[] = "Schedule date cannot be in the past";
+                }
             }
             if (empty($activity->capacity)) {
                 $errors[] = "Capacity is required";
@@ -200,6 +207,13 @@ class SportActivityController extends Controller {
             }
             if (empty($activity->schedule)) {
                 $errors[] = "Schedule is required";
+            } else {
+                // Validate that the schedule date is not in the past
+                $scheduleDate = strtotime($activity->schedule);
+                $currentDate = strtotime(date('Y-m-d'));
+                if ($scheduleDate < $currentDate) {
+                    $errors[] = "Schedule date cannot be in the past";
+                }
             }
             if (empty($activity->capacity)) {
                 $errors[] = "Capacity is required";
